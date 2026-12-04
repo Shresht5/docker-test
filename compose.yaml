@@ -1,16 +1,18 @@
 services:
   mongo:
     image: mongo
+    restart: always
     ports:
       - "27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: qwerty
-    # volumes:
-    # - host:dir
 
   mongo-express:
     image: mongo-express
+    restart: always
+    depends_on:
+      - mongo
     ports:
       - "8081:8081"
     environment:
@@ -19,6 +21,10 @@ services:
       ME_CONFIG_MONGODB_URL: "mongodb://admin:qwerty@mongo:27017"
 
   testapp:
+    build: .
     image: testapp:1.0
+    restart: always
+    depends_on:
+      - mongo
     ports:
       - "5050:5050"
